@@ -1,0 +1,435 @@
+@charset "UTF-8";
+
+/* Bundled webfonts are used only in the main hero (XD fonts); the rest of the page uses the device's Japanese fonts.
+   Hero subsets are built by tools/build-fonts.py. */
+@font-face {
+  font-family: "Hero Montserrat";
+  src: url("assets/fonts/hero-montserrat-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hero Noto";
+  src: url("assets/fonts/hero-noto-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hero Noto";
+  src: url("assets/fonts/hero-noto-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Agenda Roboto";
+  src: url("assets/fonts/agenda-roboto-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Copyright Roboto";
+  src: url("assets/fonts/roboto-regular-copyright.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --pink: #e50044;
+  --blue: #35a6e6;
+  --green: #2cc482;
+  --ink: #080808;
+  --content-width: 1132px;
+  --content-overlay: rgb(255 255 255 / 80%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; color: var(--ink); background: #e7efff; font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; -webkit-text-size-adjust: 100%; line-height: 1.7; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #085ab4; outline-offset: 6px; }
+.container { width: calc(100% - 80px); max-width: var(--content-width); margin-inline: auto; }
+.keep-together { white-space: nowrap; }
+.mobile-break { display: none; }
+.skip-link { position: fixed; top: -200px; left: 12px; z-index: 10; padding: 10px 20px; background: #fff; }
+.skip-link:focus { top: 12px; }
+
+/* Keep the fixed layer outside any transform/filter/scroll container for iOS Safari. */
+.page-background { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.page-background img { position: absolute; top: -8.075%; left: 0; width: 105.15%; max-width: none; height: 108.075%; object-fit: cover; object-position: left top; }
+
+.hero { position: relative; min-height: 720px; height: 100svh; }
+/* z-index 30: the fixed registration button inside the header must stay above everything while scrolling. */
+.site-header { position: absolute; z-index: 30; top: 30px; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: block; flex-shrink: 0; }
+.brand img { width: 290px; }
+.registration-button { display: inline-flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 0; width: auto; min-height: 60px; padding: 12px 22px 12px 40px; border: 0; border-radius: 100px; color: #fff; background: url("assets/button-gradient.webp") center / 100% 100% no-repeat; box-shadow: 0 6px 9px rgb(77 77 77 / 16%); font-size: 22px; font-weight: 700; line-height: 1.4; text-decoration: none; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease; }
+/* The placeholder button (no registration URL yet) gets the same hover as the header link. */
+/* The header's registration button stays fixed at the top right (aligned with the content edge) while the page scrolls. */
+.header-registration { position: fixed; z-index: 20; top: 30px; right: calc((100% - min(var(--content-width), 100% - 80px)) / 2); }
+a.registration-button:hover, .registration-pending:hover { transform: translateY(-3px); box-shadow: 0 9px 18px rgb(77 77 77 / 22%); }
+.registration-button:disabled { opacity: 1; cursor: pointer; }
+.hero-inner { position: relative; height: 100%; min-height: inherit; }
+.hero-lockup { position: absolute; top: 24.37%; left: 0; width: 520px; container-type: inline-size; }
+.hero-title { font-weight: 500; }
+.hero-line { display: block; width: fit-content; height: 18.4275cqw; padding-inline: 3.0769cqw; color: #000; background: #fff; font-family: "Hero Montserrat", Arial, sans-serif; font-size: 17cqw; font-weight: 500; line-height: 19cqw; white-space: nowrap; letter-spacing: -.311cqw; }
+.hero-line + .hero-line { margin-top: -.6143cqw; }
+.hero-line-jp { color: var(--pink); font-family: "Hero Noto", "Noto Sans JP", sans-serif; font-size: 15.9716cqw; line-height: 18.4275cqw; letter-spacing: -.96cqw; }
+.hero-line-year { letter-spacing: -.262cqw; }
+.hero-tagline { width: fit-content; margin-top: 4.1709cqw; padding-inline: 3.0769cqw; color: var(--pink); background: #fff; font-family: "Hero Noto", "Noto Sans JP", sans-serif; font-size: 5.1608cqw; font-weight: 600; line-height: 8.6cqw; white-space: nowrap; letter-spacing: 0; }
+.event-information { position: absolute; bottom: 48px; left: 0; font-weight: 700; }
+.event-date { display: flex; align-items: flex-end; gap: 8px; font-family: "Hero Montserrat", "Hero Noto", Arial, "Noto Sans JP", sans-serif; font-weight: 500; line-height: 1; }
+.date-month, .date-weekday { display: flex; flex-direction: column; gap: 5px; padding-bottom: 4px; }
+.date-month { font-size: 40px; }
+/* Montserrat's slash spans -100–842 units vs. 0–704 for the digits: scale it to digit height and lift it onto the baseline. */
+.date-slash { position: relative; top: -.1em; margin-left: 4px; font-size: .75em; }
+.date-year { font-size: 21px; }
+.date-day { font-size: 80px; line-height: .91; letter-spacing: -5px; margin-right: 4px; }
+.date-weekday { font-size: 21px; gap: 4px; }
+.date-weekday span:last-child { font-size: 36px; }
+.date-time-group { display: flex; flex-direction: column; gap: 4px; margin-left: 2px; padding-bottom: 2px; }
+.date-time { font-size: 34px; letter-spacing: -.8px; }
+.date-open { font-family: "Hero Noto", "Noto Sans JP", sans-serif; font-size: 20px; letter-spacing: 0; }
+.event-venue { font-family: "Hero Noto", "Noto Sans JP", sans-serif; margin-top: 7px; font-size: 28px; font-weight: 500; line-height: 1.4; }
+.event-venue > span { color: var(--pink); }
+.scroll-cue { position: absolute; right: 9%; bottom: -30px; display: flex; align-items: center; gap: 9px; color: var(--pink); font-family: Arial, sans-serif; font-size: 14px; writing-mode: vertical-rl; text-decoration: none; z-index: 2; }
+.scroll-cue i { display: block; width: 2px; height: 60px; background: currentColor; }
+
+/* White with alpha: the same background remains visible through the scrolling content. */
+.content-layer { position: relative; background: var(--content-overlay); overflow: clip; }
+.introduction { position: relative; padding-top: 90px; }
+.intro-card { position: relative; min-height: 652px; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding: 78px 48px 82px; border-radius: 24px; background: rgb(255 255 255 / 50%); box-shadow: 0 6px 9px rgb(0 0 0 / 8%); text-align: center; font-size: 20px; font-weight: 500; line-height: 1.7; }
+/* Lines break only at the <wbr> phrase boundaries in the HTML (BudouX), so Japanese never splits mid-word in any browser. */
+.intro-card > p { position: relative; z-index: 3; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+.bubble { position: absolute; pointer-events: none; opacity: .755; }
+.intro-bubble-one { width: 464px; top: -111px; left: -46px; z-index: 2; }
+.intro-bubble-two { width: 663px; top: 487px; left: 621px; z-index: 2; }
+.intro-bubble-three { width: 359px; top: 563px; left: -55px; z-index: 2; }
+.intro-bubble-four { width: 236px; top: 456px; right: -101px; z-index: 2; }
+
+.section-heading { text-align: center; }
+.section-heading > p { color: var(--pink); font-family: Roboto, Arial, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.3; }
+.section-heading > h2 { margin-top: 0; font-size: 50px; font-weight: 700; line-height: 1.5; letter-spacing: .02em; }
+
+/* Programs (XD 2nd): Green Tech EXPO (exhibitors), ESG STORIES (agenda), Business matchmaking. */
+.programs { position: relative; margin-top: 200px; padding-bottom: 80px; }
+.program-block { --program-color: var(--pink); }
+.program-pitch { --program-color: var(--blue); }
+.program-matching { --program-color: var(--green); }
+.program-block + .program-block { margin-top: 180px; }
+.program-heading { color: var(--program-color); text-align: center; }
+.program-label { font-size: 30px; font-weight: 700; line-height: 1.4; }
+.program-title { margin-top: 4px; font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; font-size: 50px; font-weight: 700; line-height: 1.3; }
+/* Breaks only at the BudouX <wbr> phrase boundaries, like the intro card. */
+.program-lead { margin-top: 32px; font-size: 20px; font-weight: 500; line-height: 1.8; text-align: center; word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+.program-lead p + p { margin-top: 1.8em; }
+.program-subheading { margin-top: 64px; }
+.program-subheading > p { color: var(--program-color); font-size: 20px; }
+.program-subheading > h3 { font-size: 40px; font-weight: 700; line-height: 1.5; letter-spacing: .02em; }
+.program-cta { margin-top: 90px; text-align: center; }
+
+.exhibitor-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin-top: 24px; padding: 0; list-style: none; }
+.exhibitor-card { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 8px; background: #fff; box-shadow: 0 3px 6px rgb(0 0 0 / 16%); }
+button.exhibitor-card { cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+/* Logos are trimmed PNGs scaled to fit within 80% of the card in both directions. */
+.exhibitor-card img { display: block; width: 80%; height: 80%; object-fit: contain; }
+/* Exhibitors without a logo yet: the company name stands in for it. */
+.exhibitor-card-name, .exhibitor-modal-logo-text { padding: 0 10%; font-size: 16px; font-weight: 700; line-height: 1.5; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+button.exhibitor-card:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgb(0 0 0 / 18%); }
+button.exhibitor-card:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+.agenda { margin-top: 24px; }
+/* Columns follow the XD: time centered in 212px, title centered left of middle, speaker text from 895px. */
+.agenda-head, .agenda-row { display: grid; grid-template-columns: 212px minmax(0, 1fr) 237px; align-items: center; }
+.agenda-head > :nth-child(2), .agenda-title { padding: 0 105px 0 16px; }
+.agenda-head > :nth-child(3) { padding-left: 38px; text-align: left; }
+.agenda-head { min-height: 40px; border-radius: 8px; background: var(--blue); box-shadow: 0 3px 6px rgb(0 0 0 / 16%); color: #fff; font-family: Roboto, Arial, sans-serif; font-size: 18px; font-weight: 500; text-align: center; }
+.agenda-list { display: grid; gap: 15px; margin-top: 15px; padding: 0; list-style: none; }
+/* XD stacks white 39.6% + white 8% ≈ 45% visible; blue glow (0 0 12px #35A6E6 40%); time starts 32px from the left edge. */
+.agenda-row { min-height: 70px; padding: 10px 0 10px 32px; grid-template-columns: 180px minmax(0, 1fr) 237px; border-radius: 8px; background: rgb(255 255 255 / 45%); box-shadow: 0 0 12px rgb(53 166 230 / 40%); }
+.agenda-row:first-child, .agenda-row:nth-last-child(2) { min-height: 90px; }
+.agenda-time { font-family: "Agenda Roboto", Roboto, Arial, sans-serif; font-size: 26px; font-weight: 700; text-align: left; white-space: nowrap; }
+.agenda-title { font-size: 24px; font-weight: 700; line-height: 1.4; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.agenda-subtitle { display: block; margin-top: 6px; color: var(--blue); line-height: 1.5; }
+.agenda-subtitle-main, .agenda-subtitle-sub { display: block; }
+.agenda-subtitle-main { font-size: 18px; }
+.agenda-subtitle-sub { font-size: 16px; }
+.agenda-speaker { padding-right: 24px; font-size: 16px; font-weight: 400; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.agenda-company, .agenda-category { display: block; }
+/* Same as the other speaker titles (16px Regular on desktop, follows their size on smaller screens). */
+.agenda-company { font-size: inherit; font-weight: 400; }
+.agenda-category { color: var(--blue); font-size: 14px; font-weight: 700; }
+.agenda-keynote { min-height: 140px; }
+/* A time block with several items in order (no per-item times): the time sits on the left, items stack on the right. */
+.agenda-group { align-items: center; padding-block: 6px; }
+.agenda-group-list { grid-column: 2 / 4; display: grid; margin: 0; padding: 0; list-style: none; }
+.agenda-group-item { display: grid; grid-template-columns: minmax(0, 1fr) 237px; align-items: center; min-height: 58px; }
+.agenda-group-item + .agenda-group-item { border-top: 1px solid rgb(53 166 230 / 22%); }
+.agenda-group-item .agenda-title { font-size: 20px; }
+/* The keynote photo sits left of the speaker column, as in the XD. */
+.agenda-speaker-photo { display: flex; align-items: center; gap: 10px; margin-left: -116px; }
+.agenda-speaker-photo img { flex-shrink: 0; width: 106px; height: 106px; border: 2px solid var(--blue); border-radius: 50%; object-fit: cover; }
+
+/* The dialog is a transparent, full-screen scroll area; the white box inside grows with its content,
+   so a long PR text makes the whole modal scroll (and the bubbles below the box stay visible). */
+.exhibitor-modal { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 40px 16px 180px; border: 0; background: transparent; overflow-x: clip; overflow-y: auto; overscroll-behavior: contain; }
+.exhibitor-modal[open] { display: grid; justify-items: center; align-items: start; }
+.exhibitor-modal-box { position: relative; width: min(902px, 100%); min-height: 467px; margin-block: auto; padding: 60px 60px 96px; border: 3px solid var(--pink); border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 12px 40px rgb(0 0 0 / 24%); }
+.exhibitor-modal::backdrop { background: rgb(0 0 0 / 55%); }
+.exhibitor-modal[open] .exhibitor-modal-box { animation: modal-in .2s ease-out; }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px); } }
+html:has(.exhibitor-modal[open]) { overflow: hidden; }
+.exhibitor-modal-close { position: absolute; z-index: 2; top: 20px; right: 20px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #f0f0f0; color: var(--pink); cursor: pointer; }
+.exhibitor-modal-close svg { display: block; }
+.exhibitor-modal-close:hover { background: #e4e4e4; }
+.exhibitor-modal-body { display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 70px; align-items: start; }
+/* min-width: 0 so a long one-line company name can't widen the column (script.js shrinks it to fit instead). */
+.exhibitor-modal-text { min-width: 0; }
+.exhibitor-modal-logo-card { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 0; border-radius: 8px; background: #fff; box-shadow: 0 3px 6px rgb(0 0 0 / 16%); }
+.exhibitor-modal-logo { display: block; width: 80%; height: 80%; object-fit: contain; }
+.exhibitor-modal-logo[hidden], .exhibitor-modal-logo-text[hidden] { display: none; }
+/* One line; script.js shrinks the font size until long names fit. */
+.exhibitor-modal-name { padding-right: 40px; font-size: 28px; font-weight: 500; line-height: 1.4; white-space: nowrap; overflow: hidden; }
+/* Keeps the line breaks from the entry sheet; the box grows with the text. */
+.exhibitor-modal-description { margin-top: 24px; font-size: 16px; line-height: 1.9; white-space: pre-line; overflow-wrap: anywhere; text-align: justify; text-justify: inter-character; }
+/* Pinned to the modal's bottom-right corner. */
+.exhibitor-modal-link { position: absolute; z-index: 2; right: 40px; bottom: 32px; color: var(--pink); font-size: 18px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; transition: opacity .2s ease, text-decoration-color .2s ease; }
+.exhibitor-modal-link:hover { opacity: .65; text-decoration-color: transparent; }
+.exhibitor-modal-link[hidden] { display: none; }
+.exhibitor-modal-link:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 2px; }
+/* Decorative bubbles in the lower-left, as in the XD: positioned absolutely, not clipped, over the modal surface but under the text. */
+.exhibitor-modal-bubbles { position: absolute; z-index: 1; inset: 0; pointer-events: none; }
+.exhibitor-modal-bubbles img { position: absolute; opacity: .755; }
+/* Anchored to the bottom edge (XD offsets), so they always spill out below the modal whatever its height. */
+.exhibitor-modal-bubbles img:first-child { left: -3px; bottom: -4px; width: 236px; }
+.exhibitor-modal-bubbles img:last-child { left: 50px; bottom: -152px; width: 359px; }
+.exhibitor-modal-body { position: relative; z-index: 2; }
+
+.outline { margin-top: 124px; padding-bottom: 120px; }
+.outline-table { margin-top: 53px; border-top: 1px solid #c6c6c6; font-size: 18px; line-height: 30px; font-weight: 500; }
+.outline-row { display: grid; grid-template-columns: 230px minmax(0, 1fr); padding: 14px 0 14px 115px; min-height: 61px; border-bottom: 1px solid #c6c6c6; }
+.outline-row dt { color: var(--pink); font-weight: 700; }
+.detail-small { font-size: 16px; }
+.venue-link { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.venue-link:hover { color: var(--pink); }
+.program-list li, .audience-list li { position: relative; padding-left: 22px; }
+.program-list li::before { position: absolute; left: 0; top: 10px; width: 16px; height: 16px; border-radius: 50%; content: ""; }
+.expo-dot::before { background: var(--pink); }
+.pitch-dot::before { background: var(--blue); }
+.matching-dot::before { background: var(--green); }
+.audience-list li::before { position: absolute; left: 0; top: 8px; width: 17px; height: 17px; border: 1px solid #777; border-radius: 50%; content: ""; }
+
+.registration { color: white; background: #000; text-align: center; }
+.registration-inner { position: relative; min-height: 240px; padding-top: 60px; padding-bottom: 34px; }
+.registration-inner > p { margin-top: 30px; font-size: 20px; }
+.registration-bubble { top: -110px; left: 728px; width: 236px; }
+.site-footer { text-align: center; }
+.footer-inner { position: relative; padding: 46px 0 34px; }
+.organizer { font-size: 24px; font-weight: 700; }
+.footer-links { display: flex; align-items: center; justify-content: center; gap: 27px; margin-top: 25px; font-size: 16px; }
+.footer-links > :last-child { border-left: 1px solid var(--pink); padding-left: 27px; }
+.footer-links a { text-decoration: none; }
+/* Placeholder spans (no URL yet) underline on hover like the real links. */
+.footer-links a:hover, .footer-links [data-footer-link]:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer-links [data-footer-link] { cursor: pointer; }
+.copyright { margin-top: 36px; color: #db0034; font-family: "Copyright Roboto", Arial, sans-serif; font-size: 10px; font-weight: 400; letter-spacing: .04em; }
+.footer-bubble { width: 359px; top: -153px; left: 18px; }
+
+@media (min-width: 1025px) and (max-width: 1211px) {
+  .outline-row { padding-left: 40px; grid-template-columns: 190px minmax(0, 1fr); }
+  .intro-card { font-size: 18px; padding-inline: 30px; }
+}
+
+@media (max-width: 1024px) {
+  .container { width: calc(100% - 48px); }
+  .hero { min-height: 700px; }
+  .brand img { width: 230px; }
+  .header-registration { width: 270px; min-height: 54px; font-size: 18px; }
+  .hero-lockup { width: min(520px, 75%); top: 24%; }
+  .event-venue { font-size: 23px; }
+  .date-day { font-size: 70px; }
+  .date-time { font-size: 30px; }
+  .date-open { font-size: 18px; }
+  .introduction { padding-top: 80px; }
+  .intro-card { min-height: auto; padding: 64px 40px; font-size: 18px; }
+  .desktop-break { display: none; }
+  .intro-bubble-one { width: 330px; top: -55px; left: -70px; }
+  .intro-bubble-two { width: 410px; top: auto; bottom: -175px; left: auto; right: -100px; }
+  .intro-bubble-three { width: 270px; top: auto; bottom: -106px; left: -75px; }
+  .intro-bubble-four { width: 190px; top: 45%; right: -78px; }
+  .section-heading > p { font-size: 24px; }
+  .section-heading > h2 { font-size: 40px; }
+  .programs { margin-top: 140px; padding-bottom: 60px; }
+  .program-block + .program-block { margin-top: 130px; }
+  .program-label { font-size: 24px; }
+  .program-title { font-size: 40px; }
+  .program-lead { font-size: 18px; }
+  .program-subheading > h3 { font-size: 32px; }
+  .program-cta { margin-top: 64px; }
+  .exhibitor-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .exhibitor-modal-box { padding: 56px 36px 88px; }
+  .exhibitor-modal-body { grid-template-columns: 180px minmax(0, 1fr); gap: 36px; }
+  .exhibitor-modal-name { font-size: 24px; }
+  .outline { margin-top: 100px; padding-bottom: 90px; }
+  .outline-table { margin-top: 40px; font-size: 16px; line-height: 1.8; }
+  .outline-row { padding: 18px 0; grid-template-columns: 140px minmax(0, 1fr); }
+  .detail-small { font-size: 14px; }
+  .program-list li::before { width: 13px; height: 13px; top: 8px; }
+  .audience-list li::before { width: 14px; height: 14px; top: 7px; }
+  .registration-inner > p { font-size: 16px; }
+  .registration-bubble { left: auto; right: 2%; width: 200px; top: -96px; }
+  .footer-bubble { width: 260px; left: -50px; top: -115px; }
+}
+
+/* Agenda keeps the desktop table down to 769px (laptops, tablet landscape) with narrower columns. */
+@media (min-width: 769px) and (max-width: 1211px) {
+  .agenda-head { grid-template-columns: 160px minmax(0, 1fr) 220px; }
+  .agenda-row { padding-left: 24px; grid-template-columns: 136px minmax(0, 1fr) 220px; }
+  .agenda-head > :nth-child(2), .agenda-title { padding: 0 16px; }
+  .agenda-head > :nth-child(3) { padding-left: 0; }
+  .agenda-head { font-size: 16px; }
+  .agenda-time { font-size: 20px; }
+  .agenda-title { font-size: 19px; }
+  .agenda-subtitle-main { font-size: 16px; }
+  .agenda-subtitle-sub { font-size: 14px; }
+  .agenda-speaker { padding-right: 16px; font-size: 14px; }
+  .agenda-speaker-photo { margin-left: 0; gap: 10px; }
+  .agenda-speaker-photo img { width: 56px; height: 56px; }
+  .agenda-group-item { grid-template-columns: minmax(0, 1fr) 220px; min-height: 50px; }
+  .agenda-group-item .agenda-title { font-size: 17px; }
+}
+
+@media (max-width: 768px) {
+  /* Agenda: stacked cards on tablet portrait and phones; the keynote photo stays beside the speaker's title as on desktop. */
+  .agenda-head { display: none; }
+  .agenda-list { margin-top: 0; gap: 12px; }
+  .agenda-row, .agenda-row:first-child, .agenda-row:nth-last-child(2), .agenda-keynote { display: block; min-height: 0; padding: 18px 24px; }
+  .agenda-time { font-size: 18px; color: var(--blue); }
+  .agenda-title { margin-top: 4px; padding: 0; font-size: 20px; text-align: left; }
+  .agenda-subtitle-main { font-size: 16px; }
+  .agenda-subtitle-sub { font-size: 14px; }
+  .agenda-speaker { margin-top: 10px; padding: 0; font-size: 15px; }
+  .agenda-speaker:empty { display: none; }
+  .agenda-group-list { margin-top: 6px; }
+  .agenda-group-item { display: block; min-height: 0; padding: 10px 0; }
+  .agenda-group-item:last-child { padding-bottom: 0; }
+  .agenda-group-item .agenda-title { margin-top: 0; font-size: 17px; }
+  .agenda-group-item .agenda-speaker { margin-top: 2px; }
+  .agenda-speaker-photo { flex-direction: row; align-items: center; gap: 14px; margin-left: 0; }
+  .agenda-speaker-photo img { width: 72px; height: 72px; }
+}
+
+@media (max-width: 600px) {
+  .mobile-break { display: inline; }
+  html { scroll-padding-top: 16px; }
+  .container { width: calc(100% - 40px); }
+  .page-background img { top: 0; left: 0; width: 100%; height: 100%; object-position: 57% center; }
+  .hero { height: 100svh; min-height: 660px; max-height: 880px; }
+  .site-header { top: 24px; gap: 8px; }
+  .brand img { width: clamp(145px, 41vw, 210px); }
+  .header-registration { flex-direction: column; width: auto; min-width: 124px; min-height: 46px; padding: 7px 13px; font-size: 12px; line-height: 1.35; }
+  .hero-lockup { width: min(100%, 420px); top: 23%; }
+  .event-information { bottom: 76px; width: 100%; }
+  .event-date { gap: 3px; }
+  .date-month { font-size: clamp(25px, 6.6vw, 36px); gap: 3px; padding-bottom: 2px; }
+  .date-year { font-size: clamp(13px, 3.5vw, 18px); }
+  .date-day { font-size: clamp(53px, 14vw, 72px); letter-spacing: -3px; margin-right: 2px; }
+  .date-weekday { font-size: clamp(13px, 3.5vw, 18px); gap: 2px; padding-bottom: 3px; }
+  .date-weekday span:last-child { font-size: clamp(23px, 6vw, 32px); }
+  .date-time-group { gap: 2px; margin-left: 3px; padding-bottom: 2px; }
+  .date-time { font-size: clamp(22px, 6vw, 30px); letter-spacing: -.6px; }
+  .date-open { font-size: 14px; }
+  .event-venue { margin-top: 10px; font-size: clamp(14px, 3.68vw, 20px); letter-spacing: -.035em; }
+  .scroll-cue { right: 9px; bottom: -21px; font-size: 11px; gap: 6px; }
+  .scroll-cue i { height: 42px; }
+  .introduction { padding-top: 64px; }
+  .intro-card { gap: 26px; padding: 50px 24px; border-radius: 20px; font-size: 16px; line-height: 1.95; text-align: left; }
+  .intro-bubble-one { width: 250px; top: -43px; left: -52px; }
+  .intro-bubble-two { width: 300px; right: -76px; bottom: -134px; }
+  .intro-bubble-three { width: 190px; left: -61px; bottom: -74px; }
+  .intro-bubble-four { width: 145px; right: -62px; top: 42%; }
+  .section-heading > p { font-size: 20px; }
+  .section-heading > h2 { font-size: 32px; }
+  .programs { margin-top: 100px; padding-bottom: 40px; }
+  .program-block + .program-block { margin-top: 96px; }
+  .program-label { font-size: 20px; }
+  .program-title { font-size: clamp(24px, 7.4vw, 30px); }
+  .program-lead { margin-top: 24px; font-size: 15px; text-align: left; }
+  .program-subheading { margin-top: 48px; }
+  .program-subheading > p { font-size: 16px; }
+  .program-subheading > h3 { font-size: 26px; }
+  .program-cta { margin-top: 48px; }
+  /* Mobile shows only filled exhibitor cards, two per row so logos stay legible. */
+  .exhibitor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .exhibitor-card.is-empty { display: none; }
+  .exhibitor-modal { padding: 24px 16px 150px; }
+  .exhibitor-modal-box { min-height: 0; padding: 56px 20px 72px; border-width: 2px; }
+  .exhibitor-modal-close { top: 12px; right: 12px; }
+  .exhibitor-modal-body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .exhibitor-modal-logo-card { width: 160px; margin-inline: auto; }
+  .exhibitor-modal-name { padding-right: 0; font-size: 20px; text-align: center; }
+  .exhibitor-modal-description { margin-top: 14px; font-size: 15px; }
+  .exhibitor-modal-link { right: 20px; bottom: 24px; font-size: 16px; }
+  /* Small bubble straddles the left edge a little above the bottom; the large one straddles the
+     bottom edge further right, so the two don't overlap. */
+  /* Mobile bubble positions (values given by design). The visible bubble is only the middle ~34% of the image. */
+  .exhibitor-modal-bubbles img:first-child { bottom: -54px; left: -90px; width: 200px; }
+  .exhibitor-modal-bubbles img:last-child { bottom: -170px; left: -64px; width: 320px; }
+  .outline { margin-top: 82px; padding-bottom: 72px; }
+  .outline-table { margin-top: 30px; font-size: 16px; }
+  .outline-row { display: block; padding: 18px 0; }
+  .outline-row dt { margin-bottom: 6px; font-size: 15px; }
+  .outline-row dd { overflow-wrap: anywhere; }
+  .detail-small { display: inline-block; margin-top: 3px; line-height: 1.75; }
+  .audience-list li + li { margin-top: 8px; }
+  .registration-inner { min-height: 232px; padding: 50px 0 32px; }
+  .registration-button:not(.header-registration) { width: min(330px, 100%); min-height: 58px; font-size: 19px; padding-inline: 15px; }
+  .registration-inner > p { margin: 23px auto 0; max-width: 310px; font-size: 14px; line-height: 1.8; }
+  .registration-bubble { width: 180px; top: -85px; right: -52px; }
+  .footer-inner { padding: 42px 0 26px; }
+  .organizer { font-size: 20px; }
+  .footer-links { font-size: 12px; gap: 17px; margin-top: 22px; }
+  .footer-links > :last-child { padding-left: 17px; }
+  .copyright { margin-top: 30px; letter-spacing: 0; }
+  .footer-bubble { width: 200px; top: -100px; left: -54px; }
+  .agenda-list { gap: 10px; }
+  .agenda-row, .agenda-row:first-child, .agenda-row:nth-last-child(2), .agenda-keynote { padding: 14px 16px; }
+  .agenda-time { font-size: 16px; }
+  .agenda-title { font-size: 17px; }
+  .agenda-group-item .agenda-title { font-size: 16px; }
+  .agenda-subtitle-main { font-size: 15px; }
+  .agenda-subtitle-sub { font-size: 13px; }
+  .agenda-speaker { margin-top: 8px; font-size: 14px; }
+  .agenda-speaker-photo { gap: 12px; }
+  .agenda-speaker-photo img { width: 64px; height: 64px; }
+}
+
+/* Back-to-top button */
+.page-top { position: fixed; z-index: 20; right: 30px; bottom: 30px; display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 2px solid var(--pink); border-radius: 50%; color: var(--pink); background: #fff; box-shadow: 0 6px 9px rgb(77 77 77 / 16%); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s ease, visibility .3s ease, transform .3s ease, box-shadow .2s ease; }
+.page-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+.page-top.is-visible:hover { transform: translateY(-3px); box-shadow: 0 9px 18px rgb(77 77 77 / 22%); }
+.page-top:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+.page-top svg { width: 24px; height: 24px; }
+@media (max-width: 1024px) {
+  .header-registration { right: 24px; }
+}
+@media (max-width: 600px) {
+  .header-registration { top: 24px; right: 20px; }
+  .page-top { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+  .page-top svg { width: 20px; height: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

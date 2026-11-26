@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lp",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd /Users/yoong/Documents/00.proto/pk-1_2026_09/amashin-green-tech2026 && exec python3 -m http.server 8789 --bind 127.0.0.1"],
+      "port": 8789
+    }
+  ]
+}

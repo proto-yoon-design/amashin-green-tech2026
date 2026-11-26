@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# firebase-preview: installed packages and generated files (publish.mjs regenerates public/ and firestore.rules)
+firebase-preview/node_modules/
+firebase-preview/.firebase/
+firebase-preview/public/
+firebase-preview/firebase-debug.log
+
+# local tooling
+.claude/settings.local.json
+
+# design source (25MB binary, kept locally only)
+*.xd
